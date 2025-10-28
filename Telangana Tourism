@@ -57,3 +57,15 @@ FROM Domestic_Merged
 GROUP BY MONTHNAME(Date)
 ORDER BY Total_Visitors DESC;
 
+7. Total Domestic and Foreign Visitors Across Telangana
+
+SELECT
+    SUM(d.Visitors) AS Total_Domestic_Visitors,
+    SUM(f.Visitors) AS Total_Foreign_Visitors,
+    SUM(d.Visitors) + SUM(f.Visitors) AS Total_Tourists
+FROM Domestic_Merged d
+JOIN Foreign_Merged f 
+    ON d.District = f.District 
+    AND d.Date = f.Date;
+
+
